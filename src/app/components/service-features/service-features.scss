@@ -1,0 +1,88 @@
+/* Importa a paleta de cores do Material para usar o 'primary' */
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+  background-color: var(--mat-sys-surface);
+}
+
+.subtitulo {
+  text-align: center;
+  font: var(--mat-sys-body-large);
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 72%, transparent);
+  margin: 0 auto 32px;
+  max-width: 70ch;
+}
+
+// -------------------------------------------------------------
+// LAYOUT DA FEATURE (Zig-Zag)
+// -------------------------------------------------------------
+.feature-item {
+  display: flex;
+  align-items: center; // Centraliza verticalmente o texto e a imagem
+  gap: 3rem;
+  margin-bottom: 3.5rem;
+}
+
+.feature-image,
+.feature-text {
+  flex: 1; // Ambas as colunas ocupam 50%
+}
+
+// Estilos da Imagem (Garante que ela se ajuste e seja visível)
+.feature-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--app-radius);
+  border: 1px solid var(--mat-sys-outline-variant);
+  background-color: var(--mat-sys-surface-container);
+}
+
+.feature-text h3 {
+  font: var(--mat-sys-headline-small);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+  color: var(--mat-sys-on-surface);
+}
+
+.feature-text p {
+  font: var(--mat-sys-body-large);
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 78%, transparent);
+  margin-bottom: 1.5rem;
+}
+
+.key-points {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 2rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--mat-sys-on-surface) 82%, transparent);
+  }
+}
+
+// A MÁGICA DA ALTERNÂNCIA (O CSS para o [class.reverse])
+.feature-item.reverse {
+  // Isso inverte a ordem dos itens (Image <-> Text)
+  flex-direction: row-reverse;
+}
+
+
+// --- RESPONSIVIDADE ---
+@media (max-width: 768px) {
+  .feature-item,
+  .feature-item.reverse {
+    // Em telas pequenas, reverte para um layout de coluna
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .feature-text h3 {
+    font-size: 1.5rem;
+  }
+}

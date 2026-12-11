@@ -1,0 +1,76 @@
+<section class="pricing-wrapper" id="precos">
+  <div class="container">
+    <h2>Nossos Planos de Serviço</h2>
+    <p class="subtitulo">Escolha o plano que melhor se encaixa nas necessidades do seu negócio.</p>
+
+    <div class="pricing-grid">
+
+      @for (tier of pricingTiers; track tier.titulo) {
+
+        <mat-card class="price-card" [class.card-destaque]="tier.destaque">
+
+          <mat-card-header>
+            <mat-card-title>
+              {{ tier.titulo }}
+              @if (tier.destaque) {
+                <span class="badge">Recomendado</span>
+              }
+            </mat-card-title>
+            <mat-card-subtitle>{{ tier.descricao }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content class="price-content">
+            <h3 class="price-value">
+              @if (tier.preco === 'Sob Consulta') {
+                {{ tier.preco }}
+              } @else {
+                <span class="from">A partir de</span>
+                R$ {{ tier.preco | number:'1.0-0':'pt' }}
+              }
+            </h3>
+
+            <div class="ideal-para">
+              <span class="ideal-para__label">Ideal para</span>
+              <span class="ideal-para__value">{{ tier.idealPara }}</span>
+            </div>
+
+            <ul class="resource-list">
+              @for (recurso of tier.recursos; track recurso) {
+                <li>
+                  <mat-icon color="accent">check_circle</mat-icon>
+                  <span>{{ recurso }}</span>
+                </li>
+              }
+            </ul>
+          </mat-card-content>
+
+          <mat-card-actions>
+            @if (tier.destaque) {
+              <a mat-flat-button color="primary" href="#cta">
+                @if (tier.preco === 'Sob Consulta') {
+                  Solicitar Cotação
+                } @else {
+                  Quero Este Plano
+                }
+              </a>
+            } @else {
+              <a mat-stroked-button color="primary" href="#cta">
+                @if (tier.preco === 'Sob Consulta') {
+                  Solicitar Cotação
+                } @else {
+                  Quero Este Plano
+                }
+              </a>
+            }
+          </mat-card-actions>
+
+        </mat-card>
+      }
+    </div>
+
+    <p class="disclaimer">
+      Valores são referências e podem variar conforme escopo, prazos e integrações. A proposta final é
+      enviada após entendimento do seu objetivo.
+    </p>
+  </div>
+</section>

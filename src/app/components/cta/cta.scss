@@ -1,0 +1,128 @@
+:host {
+  display: block;
+  background-color: var(--mat-sys-surface);
+}
+
+.subtitulo {
+  text-align: center;
+  font: var(--mat-sys-body-large);
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 72%, transparent);
+  margin: 0 auto 32px;
+  max-width: 70ch;
+}
+
+.cta-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cta-hint {
+  margin: -8px 0 0;
+  text-align: center;
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 58%, transparent);
+  font: var(--mat-sys-body-small);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: var(--mat-sys-body-medium);
+    color: var(--mat-sys-on-surface);
+    background-color: var(--mat-sys-surface-container);
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  input:focus, textarea:focus {
+    border-color: color-mix(in srgb, var(--mat-sys-primary) 65%, var(--mat-sys-outline-variant));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--mat-sys-primary) 18%, transparent);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.error-message {
+  color: var(--mat-sys-error);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.cta-botao {
+  background-color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  padding: 14px 16px;
+  font: var(--mat-sys-label-large);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, opacity 160ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.cta-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 60%, transparent);
+  font: var(--mat-sys-label-medium);
+  margin: 4px 0;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  span {
+    padding: 0 12px;
+  }
+}
+
+.cta-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #25d366;
+  color: #ffffff;
+  padding: 14px 16px;
+  font: var(--mat-sys-label-large);
+  font-weight: 600;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 160ms ease, filter 160ms ease;
+
+  fa-icon {
+    font-size: 1.3rem;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+}
