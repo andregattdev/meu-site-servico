@@ -1,0 +1,130 @@
+/* Em: src/app/components/services/services.component.scss */
+
+/* :host garante que os estilos fiquem encapsulados neste componente */
+:host {
+  display: block; // Boa prática para componentes de seção
+  background-color: var(--mat-sys-surface);
+}
+
+.subtitulo {
+  text-align: center;
+  font: var(--mat-sys-body-large);
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 72%, transparent);
+  margin: 0 auto 32px;
+  max-width: 70ch;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px;
+  border-radius: var(--app-radius);
+  background-color: var(--mat-sys-surface-container);
+  border-color: var(--mat-sys-outline-variant);
+  box-shadow: 0 10px 30px rgb(3 12 30 / .04);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--mat-sys-primary) 50%, var(--mat-sys-outline-variant));
+    box-shadow: 0 18px 36px rgb(3 12 30 / .1);
+  }
+}
+
+.service-card__icon {
+  width: 100%;
+  height: 190px;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--mat-sys-primary) 12%, var(--mat-sys-surface));
+  border: 1px solid var(--mat-sys-outline-variant);
+  margin-bottom: 12px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+}
+
+.service-card--brand .service-card__icon {
+  background: #030712;
+
+  img {
+    object-fit: contain;
+  }
+}
+
+mat-card-title {
+  font: var(--mat-sys-title-large);
+  letter-spacing: -0.01em;
+}
+
+mat-card-content p {
+  margin: 8px 0 0;
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 74%, transparent);
+}
+
+.service-card mat-card-content {
+  flex: 1;
+}
+
+.service-card mat-card-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  flex-wrap: wrap;
+}
+
+.service-card__bullets {
+  padding-left: 20px;
+  line-height: 1.55;
+
+  li::marker {
+    color: var(--mat-sys-primary);
+  }
+}
+
+@media (max-width: 700px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card__icon {
+    height: 180px;
+  }
+}
+
+.service-card__ideal {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  background-color: color-mix(in srgb, var(--mat-sys-surface) 60%, transparent);
+  display: grid;
+  gap: 2px;
+}
+
+.service-card__idealLabel {
+  font: var(--mat-sys-label-large);
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 70%, transparent);
+}
+
+.service-card__idealValue {
+  font: var(--mat-sys-body-medium);
+}
+
+.service-card__bullets {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 78%, transparent);
+  display: grid;
+  gap: 6px;
+}

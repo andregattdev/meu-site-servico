@@ -1,0 +1,38 @@
+<section class="mission-values" id="sobre">
+  <div class="container">
+    <div class="mission-values__heading">
+      <span class="eyebrow">Sobre a ASG Soft</span>
+      <h2>O que nos move</h2>
+      <p class="subtitulo">Tecnologia com propósito, pensada para as necessidades reais de cada negócio.</p>
+    </div>
+
+    <div class="mission-values__statements">
+      <article class="statement-card">
+        <span class="statement-card__label">Nossa missão</span>
+        <mat-icon aria-hidden="true">track_changes</mat-icon>
+        <h3>Simplificar para impulsionar</h3>
+        <p>Desenvolver soluções tecnológicas inteligentes, acessíveis e eficientes que simplifiquem processos, otimizem operações e contribuam para o crescimento dos negócios, aproximando a tecnologia das necessidades reais de cada cliente.</p>
+      </article>
+
+      <article class="statement-card">
+        <span class="statement-card__label">Nossa visão</span>
+        <mat-icon aria-hidden="true">visibility</mat-icon>
+        <h3>Transformar a gestão com software</h3>
+        <p>Ser reconhecida pela qualidade, inovação e confiabilidade de nossas soluções, construindo um ecossistema de softwares que transforme a maneira como empresas e profissionais gerenciam suas atividades.</p>
+      </article>
+    </div>
+
+    <div class="values">
+      <h3>Nossos valores</h3>
+      <div class="values__grid">
+        @for (value of values; track value.title) {
+          <article class="value-card">
+            <mat-icon aria-hidden="true">{{ value.icon }}</mat-icon>
+            <h4>{{ value.title }}</h4>
+            <p>{{ value.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

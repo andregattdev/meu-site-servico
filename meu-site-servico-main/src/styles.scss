@@ -1,0 +1,132 @@
+
+@use '@angular/material' as mat;
+@use 'sweetalert2/src/sweetalert2';
+
+html {
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+}
+
+html.theme-light {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+html.theme-dark {
+  color-scheme: dark;
+  @include mat.theme((
+    color: (
+      theme-type: dark,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+:root {
+  --app-container: 1120px;
+  --app-gutter: 24px;
+  --app-gutter-sm: 16px;
+  --app-section-y: 88px;
+  --app-section-y-sm: 56px;
+  --app-radius: 18px;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: normal;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+.container,
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1,
+h2,
+h3,
+.logo {
+  letter-spacing: -0.02em;
+}
+
+.subtitulo {
+  letter-spacing: -0.01em;
+}
+
+.mat-drawer-content,
+.mat-sidenav-content {
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: var(--app-container);
+  margin: 0 auto;
+  padding: 0 var(--app-gutter);
+}
+
+section {
+  padding: var(--app-section-y) 0;
+}
+
+h2 {
+  font: var(--mat-sys-headline-medium);
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 16px;
+  color: var(--mat-sys-on-surface);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--app-gutter-sm);
+  }
+
+  section {
+    padding: var(--app-section-y-sm) 0;
+  }
+
+  h2 {
+    font: var(--mat-sys-headline-small);
+  }
+}

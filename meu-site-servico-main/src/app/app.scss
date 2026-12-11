@@ -1,0 +1,7 @@
+main { padding-top: 72px; }
+.sidenav-container { width: 100%; min-height: 100vh; }
+.mobile-nav { width: 280px; background: var(--mat-sys-surface); }
+.nav-titulo { padding: 1.5rem 1.25rem .75rem; color: var(--mat-sys-primary); font-size: 1.1rem; font-weight: 700; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+.mobile-nav mat-nav-list { display: flex; flex-direction: column; padding-top: .5rem; }
+.mobile-nav a { color: var(--mat-sys-on-surface); font-weight: 500; }
+@media (max-width: 420px) { main { padding-top: 64px; } }

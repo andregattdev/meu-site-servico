@@ -1,0 +1,26 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="over" position="start" class="mobile-nav">
+    <div class="nav-titulo">ASG Soft</div>
+    <mat-nav-list>
+      <a mat-list-item href="#inicio" (click)="sidenav.close()">Início</a>
+      <a mat-list-item href="#projetos" (click)="sidenav.close()">Soluções</a>
+      <a mat-list-item href="#servicos" (click)="sidenav.close()">Serviços</a>
+      <a mat-list-item href="#sobre" (click)="sidenav.close()">Sobre</a>
+      <a mat-list-item href="#duvidas" (click)="sidenav.close()">Dúvidas</a>
+      <a mat-list-item href="#contato" (click)="sidenav.close()">Contato</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <app-header (menuToggleClick)="sidenav.toggle()"></app-header>
+    <main id="inicio">
+      <app-hero />
+      <app-services id="servicos" />
+      <app-showcase />
+      <app-mission-values />
+      <app-faq id="duvidas" />
+      <app-cta id="contato" />
+    </main>
+    <app-footer />
+  </mat-sidenav-content>
+</mat-sidenav-container>
